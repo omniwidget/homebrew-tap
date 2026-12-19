@@ -1,0 +1,16 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install and test formula
+        run: |
+          brew install --formula ./Formula/omniwidget.rb
+          brew test omniwidget
